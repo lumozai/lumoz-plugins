@@ -29,13 +29,12 @@ class McpbTests(unittest.TestCase):
             capture_output=True, text=True,
         )
 
-    def test_bundle_excludes_local_files_and_preserves_license_and_server_pin(self):
+    def test_bundle_excludes_local_files_and_preserves_license_and_follows_latest_server(self):
         (self.root / "mcpb/.env").write_text("DUMMY=true\n")
         (self.root / "mcpb/.venv").mkdir()
         (self.root / "mcpb/.venv/local.py").write_text("# Local fixture\n")
         metadata = json.loads((self.root / "plugin-source/metadata.json").read_text())
         metadata["desktop"]["version"] = "0.2.0"
-        metadata["mcp"]["version"] = "0.4.4"
         (self.root / "plugin-source/metadata.json").write_text(json.dumps(metadata))
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -49,7 +48,10 @@ class McpbTests(unittest.TestCase):
             project = tomllib.loads(archive.read("pyproject.toml").decode())
             self.assertEqual(manifest["version"], "0.2.0")
             self.assertEqual(project["project"]["version"], "0.2.0")
-            self.assertEqual(project["project"]["dependencies"], ["lumoz-mcp==0.4.4"])
+            # No server version: the start command upgrades the package at every start.
+            self.assertEqual(project["project"]["dependencies"], ["lumoz-mcp"])
+            args = manifest["server"]["mcp_config"]["args"]
+            self.assertEqual(args[args.index("--upgrade-package") + 1], "lumoz-mcp")
             self.assertIn(manifest["server"]["entry_point"], archive.namelist())
 
     def test_plugin_release_does_not_change_desktop_metadata(self):

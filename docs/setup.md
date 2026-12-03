@@ -116,10 +116,13 @@ Prefer manual setup? See [Manual Codex setup](#manual-codex-setup).
 
 For the Desktop **Chat** integration,
 [download `lumoz.mcpb`](https://github.com/lumozai/lumoz-plugins/releases/latest/download/lumoz.mcpb).
-In a current Claude Desktop with MCPB 0.4/uv support, open **Settings → Extensions → Advanced
-settings → Install Extension…**, select that file, and enter the full API key
-in the extension form. The sensitive field uses Desktop's OS credential storage.
-The managed runtime downloads Python and the pinned PyPI package as needed.
+In a current Claude Desktop with MCPB 0.4/uv support, double-click the file, or
+open **Settings → Extensions → Advanced settings → Install Extension…** and
+select it. Some Desktop versions do not show that settings page; opening the
+file works on those. Enter the full API key in the extension form and enable
+the extension. The sensitive field uses Desktop's OS credential storage.
+The runtime downloads Python and the server package as needed, and upgrades
+the server to its latest release at every start.
 For JSON configuration, see [Manual Desktop MCP setup](#manual-desktop-mcp-setup).
 Choose one connection to avoid duplicate tools.
 
@@ -239,7 +242,7 @@ server, restart the client, and rerun discovery. To control adoption, pin a
 chosen version with `uvx --from 'lumoz-mcp==<version>' lumoz-mcp` and change
 that pin explicitly when upgrading. The Claude Code plugin and Codex setup
 run `uvx --from lumoz-mcp@latest lumoz-mcp`, which takes the newest release at
-every start. The Desktop extension carries a tested server pin. To uninstall direct integrations, use `claude mcp remove lumoz
+every start. The Desktop extension upgrades the server at every start too. To uninstall direct integrations, use `claude mcp remove lumoz
 --scope user` or `codex mcp remove lumoz`; remove Desktop JSON entries through
 the configuration editor. Remove installed plugins through each client's
 plugin manager, and revoke unused Lumoz keys separately.
@@ -257,8 +260,8 @@ uvx --from lumoz-mcp python -c "from importlib.metadata import version; print(ve
 The last command downloads/caches dependencies and prints the installed
 server version. It checks package availability, not authentication or a
 working MCP connection. Manual examples use the unpinned PyPI package.
-Codex setup and the Claude Code plugin use the latest release. Extension
-builds use the tested pin in [release metadata](../plugin-source/metadata.json).
+Codex setup, the Claude Code plugin and the Desktop extension use the latest
+release.
 
 ### Manual Claude Code setup
 

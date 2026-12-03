@@ -40,22 +40,18 @@ def main():
         if not (ROOT / details["asset"]).is_file():
             raise ValueError(f"Build the artifact first: {details['asset']}")
         if args.verify_pypi and details["component"] != "skills":
-            # Desktop pins a server version, so that version must exist. The Claude Code
-            # plugin runs the latest release, so the package only needs to have one.
-            server = metadata["mcp"]
-            pinned = details["component"] == "desktop"
-            url = f"https://pypi.org/pypi/{server['package']}/" + (f"{server['version']}/json" if pinned else "json")
+            # Both integrations run the latest server release, so the package needs to
+            # have one with downloadable artifacts.
+            url = f"https://pypi.org/pypi/{metadata['mcp']['package']}/json"
             with urllib.request.urlopen(url, timeout=30) as response:
                 published = json.load(response)
-            if (pinned and published["info"]["version"] != server["version"]) or not published.get("urls"):
+            if not published.get("urls"):
                 raise ValueError("The PyPI server release has no available artifacts")
         lines = [
             f"{details['title']}\n", f"Component: `{details['component']}`.\n",
             "Installation: https://github.com/lumozai/lumoz-plugins#readme\n",
         ]
-        if details["component"] == "desktop":
-            lines.append(f"Server dependency: `{metadata['mcp']['package']}=={metadata['mcp']['version']}`.\n")
-        elif details["component"] == "mcp":
+        if details["component"] != "skills":
             lines.append(f"Server: the latest `{metadata['mcp']['package']}` release, resolved at each start.\n")
         (ROOT / "dist/release-notes.md").write_text("\n".join(lines))
         if args.github_output:

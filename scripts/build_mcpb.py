@@ -28,7 +28,11 @@ def generated_files(metadata):
             "entry_point": "server.py",
             "mcp_config": {
                 "command": "uv",
-                "args": ["run", "--directory", "${__dirname}", "--no-dev", "server.py"],
+                # uv keeps a lock file beside pyproject.toml and reuses it, so an unpinned
+                # dependency alone would stay on the version first installed. Upgrading the
+                # server package at every start is what makes Desktop follow new releases.
+                "args": ["run", "--directory", "${__dirname}", "--no-dev",
+                         "--upgrade-package", metadata["mcp"]["package"], "server.py"],
                 "env": {"LUMOZ_API_KEY": "${user_config.api_key}"},
             },
         },
@@ -48,7 +52,7 @@ def generated_files(metadata):
         "keywords": ["lumoz", "observability", "rca", "evals"],
     }
     # JSON strings are valid TOML strings for these metadata values.
-    dependency = f"{metadata['mcp']['package']}=={metadata['mcp']['version']}"
+    dependency = metadata["mcp"]["package"]
     project = (
         '[project]\nname = "lumoz-desktop"\n'
         f'version = {json.dumps(metadata["desktop"]["version"])}\n'

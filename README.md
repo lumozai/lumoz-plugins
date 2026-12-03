@@ -10,11 +10,10 @@ install skills without enabling an unconfigured MCP server.
 | `lumoz-setup` | Marketplace, skills, MCP, hidden key prompt, and uninstall | Codex CLI/app, Claude Code |
 | `lumoz.mcpb` | Desktop MCP extension with API-key form; no skills | Claude Desktop Chat |
 
-**Preview:** The Claude Code plugin and `lumoz-setup` run the latest
-`lumoz-mcp` release from PyPI, checked at every start, so server updates need
-no action. The Desktop extension pins a tested server release. See
-[release metadata](plugin-source/metadata.json) for distribution versions and
-the Desktop pin. No server source checkout is needed. Public listings and
+**Preview:** Every integration runs the latest `lumoz-mcp` release from PyPI,
+checked at every start, so server updates need no action. See
+[release metadata](plugin-source/metadata.json) for distribution versions. No
+server source checkout is needed. Public listings and
 Windows/macOS GUI verification are pending. Codex skills installation and MCP
 setup are tested with the CLI; MCP uses private per-user configuration.
 
@@ -78,10 +77,11 @@ Prefer manual setup? See [Manual Codex setup](#manual-codex-setup).
 1. Open **Customize → Plugins → Add → Add marketplace**. Choose
    **Add from a repository**, enter `lumozai/lumoz-plugins`, then install
    **Lumoz Skills** (`lumoz-skills`). Do not install the CLI MCP plugin here.
-2. For MCP tools, [download `lumoz.mcpb`](https://github.com/lumozai/lumoz-plugins/releases/latest/download/lumoz.mcpb), then open
-   **Settings → Extensions → Advanced settings → Install Extension…** and
-   select the downloaded file.
-3. Enter the full API key in the extension form and start a new Chat. Ask:
+2. For MCP tools, [download `lumoz.mcpb`](https://github.com/lumozai/lumoz-plugins/releases/latest/download/lumoz.mcpb), then
+   double-click the file, or open **Settings → Extensions → Advanced settings →
+   Install Extension…** and select it.
+3. Enter the full API key in the extension form, enable the extension, and
+   start a new Chat. Ask:
    **Use Lumoz to list the apps and environments I can access.**
 
 This unsigned trial requires Desktop support for MCPB 0.4 and its managed `uv`
@@ -213,11 +213,10 @@ dummy credentials.
 
 Each distribution has its own version in
 [plugin-source/metadata.json](plugin-source/metadata.json), separate from the
-Desktop server pin. A skills release does not change either MCP distribution.
-A PyPI server release reaches the Claude Code plugin and Codex setup at their
-next start. It does not update an installed Desktop extension: the MCPB pins
-the top-level server, and uv resolves its transitive dependencies at
-installation.
+server release. A skills release does not change either MCP distribution.
+A PyPI server release reaches the Claude Code plugin, Codex setup and the
+Desktop extension at their next start. Desktop extension 0.1.0 is pinned to
+one server version: install a newer `lumoz.mcpb` once to switch it.
 
 The release workflow validates packages and publishes one selected GitHub
 Release asset when its component tag is pushed. Desktop releases are marked

@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "lumoz",
   "display_name": "Lumoz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Investigate Lumoz traces, signals, problems, and root cause analyses.",
   "author": {
     "name": "Lumoz AI",
@@ -26,6 +26,8 @@
         "--directory",
         "${__dirname}",
         "--no-dev",
+        "--upgrade-package",
+        "lumoz-mcp",
         "server.py"
       ],
       "env": {

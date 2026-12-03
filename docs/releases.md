@@ -12,8 +12,7 @@ Edit `plugin-source/metadata.json`, then regenerate the affected files:
 | --- | --- |
 | `plugins.skills.version` | Skills, their manifest, README, or license change |
 | `plugins.mcp.version` | CLI MCP configuration, README, or license change |
-| `desktop.version` | MCPB launcher, manifest, server pin, or license change |
-| `mcp.version` | Adopting a tested PyPI server release in the Desktop extension |
+| `desktop.version` | MCPB launcher, manifest, or license change |
 
 Names are installation identities: keep them stable. The MCPB filename stays
 `lumoz.mcpb`; its internal version and containing release tag identify a release.
@@ -27,29 +26,28 @@ together. No separate Codex skills version or release tag is needed. The MCP
 plugin is for Claude Code; the `lumoz-setup` installer handles marketplaces,
 skills, and MCP configuration for both Codex and Claude Code. The Claude Code
 MCP plugin and the installer's Codex registration run `lumoz-mcp@latest`, which
-uvx resolves at every start. Only the Desktop MCPB pins a server version, from
-`mcp.version`, and it keeps its own version. Changing installer code requires a
+uvx resolves at every start. The Desktop MCPB lists the server with no version
+and upgrades it at every start (`uv run --upgrade-package`); the flag is
+needed because uv otherwise reuses the lock file from the first start. No
+integration pins a server version. Changing installer code requires a
 new installer version and PyPI release; installed tools do not update themselves.
 
 ## After a server update
 
-Claude Code and Codex users get a new server release at their next start. No
-change is needed here for them. Two rules follow from that, because a release
-reaches every user at once:
+Claude Code, Codex and Desktop users get a new server release at their next
+start. No change or release is needed here. Two rules follow from that,
+because a server release reaches every user at once:
 
 - Deploy the matching API change before the server release, never after.
-- Keep an argument the server used to send working in the API until users of
-  older Desktop extensions have moved on.
+- Keep an argument the server used to send working in the API for users whose
+  integration predates automatic updates (plugin, installer and Desktop 0.1.0).
 
-For the Desktop extension:
+A tool or schema change may still require a skills update. Leave
+`plugins.skills.version` unchanged unless the skill or its package changed.
 
-1. Release and verify the new `lumoz-mcp` version on PyPI from the server repo.
-2. Update `mcp.version` here and increase `desktop.version`. Installed
-   extensions retain the version they already received until a new MCPB is
-   installed.
-3. Leave `plugins.skills.version` unchanged unless the skill or its package
-   changed. Tool/schema changes may require updating the skill too.
-4. Regenerate, test, and commit the metadata and all generated files together:
+## After changing this repository
+
+Regenerate, test, and commit the metadata and all generated files together:
 
 ```sh
 python3 scripts/build_claude.py --zip
@@ -86,13 +84,14 @@ For the CLI MCP plugin use `plugins.mcp.version` and prefix `lumoz-mcp-v`.
 For Desktop use `desktop.version` and prefix `lumoz-desktop-v`.
 
 Push only the tags for components being released. A skills-only change needs
-only a skills tag. A server-pin update needs only a Desktop tag.
+only a skills tag. A server release needs no tag here.
 Do not move a published tag; ship a new version for corrections.
 
 The release workflow reuses package validation, downloads the checked build
 artifacts from the same run, checks the tag against component metadata, and
-publishes only that component's asset as a GitHub Release. MCP releases also
-check that the pinned PyPI package version has downloadable artifacts. Desktop
+publishes only that component's asset as a GitHub Release. MCP and Desktop
+releases also check that the server package on PyPI has downloadable
+artifacts. Desktop
 releases are marked Latest; other component releases do not replace that
 Latest release. Reusing an existing published release fails instead of
 overwriting its asset. No repository publishing credentials are needed beyond
@@ -169,8 +168,7 @@ using these exact values:
 
 For each installer release:
 
-1. Update `installer/pyproject.toml`'s version. If adopting a new server pin,
-   update `plugin-source/metadata.json` and regenerate installer defaults too.
+1. Update `installer/pyproject.toml`'s version.
 2. Run from the repository root:
 
 ```sh

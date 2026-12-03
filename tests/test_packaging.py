@@ -91,7 +91,6 @@ class PackagingTests(unittest.TestCase):
         before = {p.relative_to(self.skills): p.read_bytes() for p in self.skills.rglob("*") if p.is_file()}
         path = self.root / "plugin-source/metadata.json"
         metadata = json.loads(path.read_text())
-        metadata["mcp"]["version"] = "0.4.4"
         metadata["plugins"]["mcp"]["version"] = "0.1.1"
         path.write_text(json.dumps(metadata))
         result = self.build("--zip")
