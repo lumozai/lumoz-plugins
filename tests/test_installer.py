@@ -103,7 +103,7 @@ class InstallerTests(Invocation, unittest.TestCase):
     def test_packaged_defaults_match_release_metadata(self):
         defaults = json.loads((ROOT / "installer/src/lumoz_setup/defaults.json").read_text())
         metadata = json.loads((ROOT / "plugin-source/metadata.json").read_text())
-        self.assertEqual(defaults["server"], f"{metadata['mcp']['package']}=={metadata['mcp']['version']}")
+        self.assertEqual(defaults["server"], f"{metadata['mcp']['package']}@latest")
         self.assertEqual((ROOT / "installer/LICENSE").read_text(), (ROOT / "LICENSE").read_text().rstrip("\n") + "\n")
 
 

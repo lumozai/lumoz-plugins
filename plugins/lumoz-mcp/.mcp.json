@@ -4,7 +4,7 @@
       "command": "${user_config.uvx_path}",
       "args": [
         "--from",
-        "lumoz-mcp==0.4.3",
+        "lumoz-mcp@latest",
         "lumoz-mcp"
       ],
       "env": {

@@ -15,7 +15,8 @@ Run one command for each client you use. Setup prompts for the full
 Run directly in a terminal; do not pipe the key into the command.
 
 Codex setup adds the Lumoz marketplace, installs `lumoz-skills@lumoz`, and
-registers the pinned MCP server with its API key in private `config.toml`.
+registers the MCP server with its API key in private `config.toml`. The
+registration runs the latest server release, checked at every start.
 Codex stores the key as plaintext. Rerunning setup replaces the full `lumoz`
 MCP entry, including custom settings.
 

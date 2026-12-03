@@ -75,15 +75,17 @@ key as plaintext. No environment export is required. Run in a terminal;
 piping keys into setup is not supported.
 
 The installer is a separate package, not a `lumoz-mcp` server subcommand.
-It includes its tested server pin, so it reads no files from a checkout.
+It registers the latest server release and reads no files from a checkout.
 An existing marketplace named `lumoz` keeps its configured source. See
 [manual setup](#manual-codex-setup) if it points to an old repository.
 
 Rerunning setup keeps existing installed plugins and replaces the complete
 `lumoz` MCP entry, including its key and custom settings. Other integrations
-remain configured. To adopt a newer installer and its tested server pin, run
-`uvx lumoz-setup@latest codex` and enter the key again. Skills-plugin updates
-alone do not update that MCP registration.
+remain configured. Server updates need no action: the registration runs the
+latest `lumoz-mcp` release, checked at every start. A registration made by
+installer 0.1.0 is pinned to one server version: run
+`uvx lumoz-setup@latest codex` once and enter the key again to switch it.
+Skills-plugin updates alone do not update that MCP registration.
 
 Restart Codex, open `/mcp`, and ask:
 
@@ -221,12 +223,12 @@ generate data; `list_apps` is the preferred initial read-only smoke test.
 | Symptom | Action |
 | --- | --- |
 | `uvx` not found | Use an absolute executable path and restart the GUI client |
-| First startup times out | Prewarm the pinned package using section 1; check network access |
+| First startup times out | Prewarm the package using section 1; check network access |
 | Unsupported Python | Install/select Python 3.11+; check which runtime uv chose |
 | Missing/invalid API key | Supply the full colon-separated value in the environment of the actual server process |
 | `.env` has no effect | Export variables or configure the host; the server does not automatically load it |
 | `environment is required` / app not found | Rediscover with `list_apps`; pass the returned app ID and environment explicitly |
-| Tools use `service_id` | An older process/package is loaded; verify the pin and fully restart |
+| Tools use `service_id` | An older process/package is loaded; check for a pinned version and fully restart |
 | Duplicate Lumoz tools | Disable one of direct MCP configuration, local plugin, or remote connection |
 | Browser cannot connect to stdio | Use a deployed remote connector; local config does not sync a running process |
 | Directory search has no Lumoz | Public approval/publication is separate; use manual setup until the listing is live |
@@ -235,8 +237,9 @@ For a direct install, uv caches the tool environment. To adopt an update,
 run `uvx --upgrade lumoz-mcp` with your API key set, stop that standalone
 server, restart the client, and rerun discovery. To control adoption, pin a
 chosen version with `uvx --from 'lumoz-mcp==<version>' lumoz-mcp` and change
-that pin explicitly when upgrading. Plugin updates carry their tested server
-pin and a new distribution version in release metadata. To uninstall direct integrations, use `claude mcp remove lumoz
+that pin explicitly when upgrading. The Claude Code plugin and Codex setup
+run `uvx --from lumoz-mcp@latest lumoz-mcp`, which takes the newest release at
+every start. The Desktop extension carries a tested server pin. To uninstall direct integrations, use `claude mcp remove lumoz
 --scope user` or `codex mcp remove lumoz`; remove Desktop JSON entries through
 the configuration editor. Remove installed plugins through each client's
 plugin manager, and revoke unused Lumoz keys separately.
@@ -253,9 +256,9 @@ uvx --from lumoz-mcp python -c "from importlib.metadata import version; print(ve
 
 The last command downloads/caches dependencies and prints the installed
 server version. It checks package availability, not authentication or a
-working MCP connection. Manual examples use the unpinned PyPI package;
-Codex setup, plugin builds, and extension builds use the tested pin in
-[release metadata](../plugin-source/metadata.json).
+working MCP connection. Manual examples use the unpinned PyPI package.
+Codex setup and the Claude Code plugin use the latest release. Extension
+builds use the tested pin in [release metadata](../plugin-source/metadata.json).
 
 ### Manual Claude Code setup
 

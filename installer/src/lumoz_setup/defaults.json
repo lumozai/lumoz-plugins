@@ -1,4 +1,4 @@
 {
   "marketplace": "lumozai/lumoz-plugins",
-  "server": "lumoz-mcp==0.4.3"
+  "server": "lumoz-mcp@latest"
 }

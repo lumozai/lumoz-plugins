@@ -18,7 +18,9 @@ def main():
     contents = {
         "installer/src/lumoz_setup/defaults.json": (json.dumps({
             "marketplace": "lumozai/lumoz-plugins",
-            "server": f"{metadata['mcp']['package']}=={metadata['mcp']['version']}",
+            # The latest server release, resolved by uvx at every start, so a server update
+            # reaches Codex users without a new installer release.
+            "server": f"{metadata['mcp']['package']}@latest",
         }, indent=2) + "\n"),
         "installer/LICENSE": (ROOT / "LICENSE").read_text(encoding="utf-8").rstrip("\n") + "\n",
     }

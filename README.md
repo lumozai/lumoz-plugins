@@ -10,9 +10,11 @@ install skills without enabling an unconfigured MCP server.
 | `lumoz-setup` | Marketplace, skills, MCP, hidden key prompt, and uninstall | Codex CLI/app, Claude Code |
 | `lumoz.mcpb` | Desktop MCP extension with API-key form; no skills | Claude Desktop Chat |
 
-**Preview:** MCP packages use a tested server release from PyPI. See
+**Preview:** The Claude Code plugin and `lumoz-setup` run the latest
+`lumoz-mcp` release from PyPI, checked at every start, so server updates need
+no action. The Desktop extension pins a tested server release. See
 [release metadata](plugin-source/metadata.json) for distribution versions and
-the server pin. No server source checkout is needed. Public listings and
+the Desktop pin. No server source checkout is needed. Public listings and
 Windows/macOS GUI verification are pending. Codex skills installation and MCP
 setup are tested with the CLI; MCP uses private per-user configuration.
 
@@ -52,8 +54,9 @@ uvx lumoz-setup codex
 Requires Codex CLI and uv. The installer is available on
 [PyPI](https://pypi.org/project/lumoz-setup/); no repository checkout is needed.
 
-Setup adds the marketplace, installs the skills plugin, and saves the pinned
-MCP connection and API key in private Codex `config.toml`. Input is hidden;
+Setup adds the marketplace, installs the skills plugin, and saves the MCP
+connection and API key in private Codex `config.toml`. The connection runs the
+latest server release. Input is hidden;
 the saved key is plaintext. No environment export is required. Rerunning setup
 keeps installed plugins and replaces the entire Lumoz MCP entry and key.
 Restart Codex and check `/mcp`.
@@ -210,9 +213,11 @@ dummy credentials.
 
 Each distribution has its own version in
 [plugin-source/metadata.json](plugin-source/metadata.json), separate from the
-server pin. A skills release does not change either MCP distribution. A PyPI
-release does not update any installed pin. The MCPB pins the top-level server;
-uv resolves its transitive dependencies at installation.
+Desktop server pin. A skills release does not change either MCP distribution.
+A PyPI server release reaches the Claude Code plugin and Codex setup at their
+next start. It does not update an installed Desktop extension: the MCPB pins
+the top-level server, and uv resolves its transitive dependencies at
+installation.
 
 The release workflow validates packages and publishes one selected GitHub
 Release asset when its component tag is pushed. Desktop releases are marked

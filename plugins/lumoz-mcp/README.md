@@ -2,7 +2,9 @@
 
 Connect Claude Code to Lumoz traces, signals, problems, root cause analyses,
 and eval suggestions. This plugin launches the published `lumoz-mcp` Python
-package through `uvx`. It includes no skills or server implementation source.
+package through `uvx`. It runs the latest release, checked at every start, so
+server updates need no action. It includes no skills or server implementation
+source.
 
 After the repository is published, install from Claude Code:
 

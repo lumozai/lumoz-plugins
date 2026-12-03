@@ -11,9 +11,9 @@ Edit `plugin-source/metadata.json`, then regenerate the affected files:
 | Metadata | Change when |
 | --- | --- |
 | `plugins.skills.version` | Skills, their manifest, README, or license change |
-| `plugins.mcp.version` | CLI MCP configuration, server pin, README, or license change |
+| `plugins.mcp.version` | CLI MCP configuration, README, or license change |
 | `desktop.version` | MCPB launcher, manifest, server pin, or license change |
-| `mcp.version` | Adopting a tested PyPI server release |
+| `mcp.version` | Adopting a tested PyPI server release in the Desktop extension |
 
 Names are installation identities: keep them stable. The MCPB filename stays
 `lumoz.mcpb`; its internal version and containing release tag identify a release.
@@ -25,18 +25,28 @@ Claude and Codex use the same skills folder and version. The generator updates
 the skills plugin's portable and Claude manifests and both marketplace catalogs
 together. No separate Codex skills version or release tag is needed. The MCP
 plugin is for Claude Code; the `lumoz-setup` installer handles marketplaces,
-skills, and MCP configuration for both Codex and Claude Code. Its wheel embeds
-the tested server pin generated from `mcp.version`. Desktop MCPB keeps its own
-version. Changing installer code or its embedded pin requires a new installer
-version and PyPI release; installed tools do not update themselves.
+skills, and MCP configuration for both Codex and Claude Code. The Claude Code
+MCP plugin and the installer's Codex registration run `lumoz-mcp@latest`, which
+uvx resolves at every start. Only the Desktop MCPB pins a server version, from
+`mcp.version`, and it keeps its own version. Changing installer code requires a
+new installer version and PyPI release; installed tools do not update themselves.
 
 ## After a server update
 
+Claude Code and Codex users get a new server release at their next start. No
+change is needed here for them. Two rules follow from that, because a release
+reaches every user at once:
+
+- Deploy the matching API change before the server release, never after.
+- Keep an argument the server used to send working in the API until users of
+  older Desktop extensions have moved on.
+
+For the Desktop extension:
+
 1. Release and verify the new `lumoz-mcp` version on PyPI from the server repo.
-2. Update `mcp.version` here. Increase `plugins.mcp.version` and
-   `desktop.version` for the integrations that will adopt it. One shared pin
-   keeps future builds and Codex setup aligned; installed packages retain the
-   version they already received until their distribution is released/updated.
+2. Update `mcp.version` here and increase `desktop.version`. Installed
+   extensions retain the version they already received until a new MCPB is
+   installed.
 3. Leave `plugins.skills.version` unchanged unless the skill or its package
    changed. Tool/schema changes may require updating the skill too.
 4. Regenerate, test, and commit the metadata and all generated files together:
@@ -76,7 +86,7 @@ For the CLI MCP plugin use `plugins.mcp.version` and prefix `lumoz-mcp-v`.
 For Desktop use `desktop.version` and prefix `lumoz-desktop-v`.
 
 Push only the tags for components being released. A skills-only change needs
-only a skills tag. A server-pin update normally needs MCP and Desktop tags.
+only a skills tag. A server-pin update needs only a Desktop tag.
 Do not move a published tag; ship a new version for corrections.
 
 The release workflow reuses package validation, downloads the checked build
@@ -107,8 +117,9 @@ python3 scripts/prepare_release.py "lumoz-desktop-v${desktop_version}"
   `uvx lumoz-setup@latest claude-code` and enter their key again. Setup keeps
   existing skills installations; refresh their marketplace separately when
   updating skills. Codex setup replaces the complete `lumoz` MCP entry.
-  Claude's MCP plugin pin follows its plugin release, not the installer's
-  embedded Codex server pin. Skills updates alone do not change Codex MCP.
+  Rerunning is needed only for installer changes: both the Codex registration
+  and Claude's MCP plugin run the latest server release. Skills updates alone
+  do not change Codex MCP.
 - Anthropic plugin directory submissions track the relevant plugin folder and
   branch/tag, with checks and publishing controls. Submit
   `plugins/lumoz-skills` and `plugins/lumoz-mcp` separately if listing both.

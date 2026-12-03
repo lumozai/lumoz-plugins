@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lumoz-setup"
-version = "0.1.0"
+version = "0.1.1"
 description = "Set up Lumoz skills and MCP tools in Codex and Claude Code"
 readme = "README.md"
 requires-python = ">=3.11"

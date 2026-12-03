@@ -83,7 +83,9 @@ def manifests(metadata):
             "mcpServers": {
                 "lumoz": {
                     "command": "${user_config.uvx_path}",
-                    "args": ["--from", f"{metadata['mcp']['package']}=={metadata['mcp']['version']}", "lumoz-mcp"],
+                    # The latest server release, resolved by uvx at every start, so a server
+                    # update reaches Claude Code users without a new plugin release.
+                    "args": ["--from", f"{metadata['mcp']['package']}@latest", "lumoz-mcp"],
                     "env": {"LUMOZ_API_KEY": "${user_config.api_key}"},
                 },
             },

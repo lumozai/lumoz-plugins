@@ -32,7 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tag")
     parser.add_argument("--github-output", type=Path)
-    parser.add_argument("--verify-pypi", action="store_true", help="Check the pinned server exists before MCP publication.")
+    parser.add_argument("--verify-pypi", action="store_true", help="Check the server package is on PyPI before MCP or Desktop publication.")
     args = parser.parse_args()
     metadata = json.loads((ROOT / "plugin-source/metadata.json").read_text())
     try:
@@ -40,19 +40,23 @@ def main():
         if not (ROOT / details["asset"]).is_file():
             raise ValueError(f"Build the artifact first: {details['asset']}")
         if args.verify_pypi and details["component"] != "skills":
+            # Desktop pins a server version, so that version must exist. The Claude Code
+            # plugin runs the latest release, so the package only needs to have one.
             server = metadata["mcp"]
-            with urllib.request.urlopen(
-                f"https://pypi.org/pypi/{server['package']}/{server['version']}/json", timeout=30,
-            ) as response:
+            pinned = details["component"] == "desktop"
+            url = f"https://pypi.org/pypi/{server['package']}/" + (f"{server['version']}/json" if pinned else "json")
+            with urllib.request.urlopen(url, timeout=30) as response:
                 published = json.load(response)
-            if published["info"]["version"] != server["version"] or not published.get("urls"):
-                raise ValueError("Pinned PyPI server release has no available artifacts")
+            if (pinned and published["info"]["version"] != server["version"]) or not published.get("urls"):
+                raise ValueError("The PyPI server release has no available artifacts")
         lines = [
             f"{details['title']}\n", f"Component: `{details['component']}`.\n",
             "Installation: https://github.com/lumozai/lumoz-plugins#readme\n",
         ]
-        if details["component"] != "skills":
+        if details["component"] == "desktop":
             lines.append(f"Server dependency: `{metadata['mcp']['package']}=={metadata['mcp']['version']}`.\n")
+        elif details["component"] == "mcp":
+            lines.append(f"Server: the latest `{metadata['mcp']['package']}` release, resolved at each start.\n")
         (ROOT / "dist/release-notes.md").write_text("\n".join(lines))
         if args.github_output:
             with args.github_output.open("a") as output:

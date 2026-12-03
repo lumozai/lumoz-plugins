@@ -28,8 +28,8 @@ def main():
         ):
             raise ValueError("Unexpected installer wheel contents")
         defaults = json.loads(archive.read("lumoz_setup/defaults.json"))
-        if defaults["server"] != f"{metadata['mcp']['package']}=={metadata['mcp']['version']}":
-            raise ValueError("The wheel's server pin does not match release metadata")
+        if defaults["server"] != f"{metadata['mcp']['package']}@latest":
+            raise ValueError("The wheel's server reference is not the latest release of the metadata package")
         entry_points = ConfigParser()
         entry_points.read_string(archive.read(f"lumoz_setup-{project['version']}.dist-info/entry_points.txt").decode())
         if entry_points["console_scripts"]["lumoz-setup"] != "lumoz_setup.cli:main":
@@ -47,7 +47,7 @@ def main():
         ], cwd=directory, capture_output=True, text=True, timeout=30)
         if result.returncode:
             raise ValueError(result.stderr)
-    print(f"Validated {wheel.name}: scoped files, pinned server, entry point, and isolated execution.")
+    print(f"Validated {wheel.name}: scoped files, server reference, entry point, and isolated execution.")
 
 
 if __name__ == "__main__":

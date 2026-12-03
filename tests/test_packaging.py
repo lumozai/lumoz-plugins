@@ -100,7 +100,8 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertTrue((self.root / "dist/lumoz-mcp-0.1.1.zip").is_file())
         config = json.loads((self.mcp / ".mcp.json").read_text())
-        self.assertIn("lumoz-mcp==0.4.4", config["mcpServers"]["lumoz"]["args"])
+        # The plugin runs the latest server release, whatever version Desktop pins.
+        self.assertEqual(config["mcpServers"]["lumoz"]["args"], ["--from", "lumoz-mcp@latest", "lumoz-mcp"])
 
     def test_skills_cannot_accidentally_gain_an_mcp_entry(self):
         (self.skills / ".mcp.json").write_text('{}\n')
