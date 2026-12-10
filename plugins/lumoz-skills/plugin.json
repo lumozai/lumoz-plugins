@@ -9,8 +9,8 @@
   "repository": "https://github.com/lumozai/lumoz-plugins",
   "license": "Apache-2.0",
   "name": "lumoz-skills",
-  "version": "0.2.0",
-  "description": "Create regression evals from Lumoz eval suggestions using your project's test framework.",
+  "version": "0.3.0",
+  "description": "Write regression evals from Lumoz eval recommendations in your project's test framework. The steps come from the Lumoz MCP server.",
   "keywords": [
     "lumoz",
     "skills",
@@ -21,7 +21,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Lumoz Skills",
-        "shortDescription": "Create regression evals from Lumoz eval suggestions using your project's test framework.",
+        "shortDescription": "Write regression evals from Lumoz eval recommendations in your project's test framework. The steps come from the Lumoz MCP server.",
         "developerName": "Lumoz AI",
         "category": "Developer Tools"
       }

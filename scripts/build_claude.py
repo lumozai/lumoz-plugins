@@ -23,7 +23,7 @@ def manifests(metadata):
     skills = {
         **common, **metadata["plugins"]["skills"],
         "displayName": "Lumoz Skills",
-        "description": "Create regression evals from Lumoz eval suggestions using your project's test framework.",
+        "description": "Write regression evals from Lumoz eval recommendations in your project's test framework. The steps come from the Lumoz MCP server.",
         "keywords": ["lumoz", "skills", "evals", "observability"],
     }
     mcp = {

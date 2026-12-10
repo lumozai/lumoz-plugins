@@ -10,7 +10,7 @@
     {
       "name": "lumoz-skills",
       "source": "./plugins/lumoz-skills",
-      "description": "Create regression evals from Lumoz eval suggestions using your project's test framework."
+      "description": "Write regression evals from Lumoz eval recommendations in your project's test framework. The steps come from the Lumoz MCP server."
     },
     {
       "name": "lumoz-mcp",

@@ -1,8 +1,11 @@
 # Lumoz Skills
 
-Create regression evals from Lumoz eval suggestions using your project's test
-framework. This plugin includes the `lumoz-evals` skill and has no MCP server,
-API-key settings, or automatic dependency on another plugin.
+Write regression evals from Lumoz eval recommendations in your project's test
+framework. This plugin includes the `lumoz-evals` skill, which points to the
+Writing Evals skill the Lumoz MCP server serves through `get_skill`, so the
+steps always match the server's tools. The plugin has no MCP server, API-key
+settings, or automatic dependency on another plugin; the skill needs the Lumoz
+MCP server connected to work.
 
 For Claude Code, run inside the client:
 
